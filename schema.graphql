@@ -205,7 +205,16 @@ type IchibanKujiSubPrize @entity(immutable: true) {
   enDescription: String
 }
 
+type WalletPrizeSeries @entity(immutable: false) {
+  id: ID!
+  owner: Bytes!
+  count: Int!
+}
+
 type NewTicketStatus @entity(immutable: false) {
+  prizeOrder: String
+  prizeSeries: WalletPrizeSeries
+  prizeDeposit: CollectionBookDeposit
   assetContract: Bytes
   id: Bytes!
   tokenID: BigInt! # uint256
@@ -1999,6 +2008,8 @@ type FixedProbabilityDraw @entity {
 }
 
 type FixedProbabilityNFT @entity {
+  prizeOrder: String
+  prizeSeries: WalletPrizeSeries
   burned: Boolean!
   burnedBy: Bytes
   burnedEvent: FixedProbabilityEvent

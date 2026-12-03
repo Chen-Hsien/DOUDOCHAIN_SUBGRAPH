@@ -1,3 +1,4 @@
+import { movePrize, prizeOrder } from "./wallet-prize-series";
 export { handleNativePrizeBuybackBurned } from './fixed-probability-buyback';
 import { Address, BigInt, Bytes, DataSourceTemplate, ethereum, store } from '@graphprotocol/graph-ts';
 import {
@@ -266,6 +267,9 @@ export function handleTransfer(e: Transfer): void {
       nft!.burned=true; nft!.burnedBy=p.from; nft!.burnedEvent=eventId(e);
     }
   }
+  const seriesId = seriesAt(orderByEntityId(d.order).series).seriesId;
+  nft!.prizeOrder = prizeOrder(seriesId, p.tokenId);
+  nft!.prizeSeries = movePrize(nft!.prizeSeries, e.address, p.to, seriesId);
   nft!.currentOwner = p.to; nft!.lastTransferEvent = eventId(e); nft!.save();
 }
 export function handleUpdateTicketStatus(e: UpdateTicketStatus): void {

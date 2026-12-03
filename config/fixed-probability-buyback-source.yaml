@@ -8,6 +8,7 @@
       apiVersion: 0.0.7
       language: wasm/assemblyscript
       entities:
+        - WalletPrizeSeries
         - FixedProbabilityDeployment
         - FixedProbabilityProxyState
         - FixedProbabilitySeries
