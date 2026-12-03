@@ -1,3 +1,4 @@
+import { syncDepositedPrize } from "./wallet-prize-series";
 import {
   CollectionBookClaimed as CollectionBookClaimedEvent,
   CollectionBookCreated as CollectionBookCreatedEvent,
@@ -202,6 +203,7 @@ export function handleCollectionBookSlotFilled(
   deposit.blockTimestamp = event.block.timestamp;
   deposit.transactionHash = event.transaction.hash;
   deposit.save();
+  syncDepositedPrize(deposit);
 
   if (shouldIncrement) {
     applyProgressDelta(event.params.user, book, event.block.timestamp, 1);
@@ -235,6 +237,7 @@ export function handleCollectionBookSlotEmptied(
   deposit.blockTimestamp = event.block.timestamp;
   deposit.transactionHash = event.transaction.hash;
   deposit.save();
+  syncDepositedPrize(deposit);
 
   if (shouldDecrement) {
     applyProgressDelta(event.params.user, book, event.block.timestamp, -1);
