@@ -1,3 +1,4 @@
+import { syncCorePrize } from "./wallet-prize-series";
 import {
   Approval as ApprovalEvent,
   ApprovalForAll as ApprovalForAllEvent,
@@ -726,6 +727,7 @@ export function handleNewTicketStatus(event: NewTicketStatusEvent): void {
   }
 
   entity.assetContract = event.address
+  syncCorePrize(entity);
   entity.save();
 
   if (!existed && !event.params.tokenRevealed) {
@@ -758,6 +760,7 @@ export function handleTransfer(event: TransferEvent): void {
 
   if (updateTicketStatus) {
     updateTicketStatus.tokenOwner = event.params.to;
+    syncCorePrize(updateTicketStatus);
     updateTicketStatus.save();
   }
 }

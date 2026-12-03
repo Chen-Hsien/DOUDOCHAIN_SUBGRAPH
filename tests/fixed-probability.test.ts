@@ -153,6 +153,8 @@ test('NFT ownership transfers remain visible after purchase', () => {
   const transfer = m.mockTransfer(BUYER, NEXT, n(1));
   h.handleTransfer(transfer);
   assert.fieldEquals('FixedProbabilityNFT', entityId(transfer, 'nft', n(1)), 'currentOwner', NEXT.toHexString());
+  assert.fieldEquals('WalletPrizeSeries', transfer.address.toHexString() + ':' + NEXT.toHexString() + ':1', 'count', '1');
+  assert.fieldEquals('WalletPrizeSeries', transfer.address.toHexString() + ':' + BUYER.toHexString() + ':1', 'count', '0');
 });
 
 test('paid free-order refund retains purchase membership levels', () => {
